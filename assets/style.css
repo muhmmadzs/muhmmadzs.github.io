@@ -205,7 +205,7 @@ nav.site-nav {
 /* ---------- mast (homepage hero) ---------- */
 
 .mast {
-  min-height: calc(100svh - 65px);
+  min-height: min(calc(100svh - 65px), 720px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -249,8 +249,14 @@ nav.site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 34px;
+  margin-bottom: 30px;
 }
+.mast-stats .stats-inner { padding: 0; gap: 12px 40px; grid-template-columns: repeat(4, auto); justify-content: start; }
+.mast-stats .stat { text-align: left; }
+.mast-stats .stat .num { font-size: 30px; }
+.mast-stats .stat .lbl { white-space: nowrap; }
+.mast-stats .stats-note { text-align: left; margin-top: 12px; }
+.mast-cta { margin: 30px 0 0; }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -318,6 +324,7 @@ section.block { padding-top: 56px; padding-bottom: 56px; }
   white-space: nowrap;
   font-family: var(--font-mono);
 }
+.sec-head .map-hint { white-space: normal; font-weight: 500; color: var(--faint); }
 
 .page-head { padding-top: 72px; padding-bottom: 8px; }
 .page-head h1 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 12px; }
@@ -331,7 +338,7 @@ section.block { padding-top: 56px; padding-bottom: 56px; }
   gap: 48px;
   align-items: start;
 }
-.intro-grid h1 { font-size: clamp(28px, 4vw, 38px); }
+.intro-grid h2 { font-size: clamp(28px, 4vw, 38px); }
 .intro-grid .copy p { color: var(--muted); }
 
 .photo-card {
@@ -393,6 +400,8 @@ section.block { padding-top: 56px; padding-bottom: 56px; }
   transition: filter .25s ease, opacity .25s ease;
 }
 .affil-item:hover { filter: none; opacity: 1; }
+.affil-item.sq img { max-height: 34px; }
+.affil-name { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--ink); margin-left: 10px; white-space: nowrap; }
 .affil-item img {
   max-height: 22px;
   max-width: 120px;
@@ -498,6 +507,18 @@ section.block { padding-top: 56px; padding-bottom: 56px; }
 /* ---------- publications ---------- */
 
 .pub-list { display: flex; flex-direction: column; gap: 12px; }
+.pub-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.pub-top-item {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; color: var(--ink); text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.pub-top-item:hover { transform: translateY(-2px); border-color: var(--teal); }
+.pub-top-item .n { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--teal); line-height: 1; }
+.pub-top-item .t { font-size: 14px; font-weight: 500; line-height: 1.4; }
+.pub-top-item .y { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+div.pub { cursor: default; }
 .pub {
   display: block;
   background: var(--card);
@@ -560,6 +581,9 @@ section.block { padding-top: 56px; padding-bottom: 56px; }
 .tl-sub-item { display: flex; gap: 12px; align-items: flex-start; }
 .tl-sub-item .org-logo { padding: 4px 8px; }
 .tl-sub-item p { color: var(--muted); font-size: 14px; margin: 0; }
+.timeline-item ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+.timeline-item li { margin-bottom: 6px; }
+.timeline-item li:last-child { margin-bottom: 0; }
 
 /* timeline / card org logos */
 .tl-head {
@@ -754,6 +778,15 @@ footer.site-footer { border-top: 1px solid var(--line); margin-top: 64px; }
   font-size: 13.5px;
 }
 .socials { display: flex; flex-wrap: wrap; gap: 4px; }
+.foot-inner .updated { color: var(--faint); }
+
+/* ---------- print ---------- */
+@media print {
+  .will-reveal { opacity: 1 !important; transform: none !important; }
+  #dotgrid, .site-nav, .affil, .icon-btn, .skip-link, .map-zoom { display: none !important; }
+  .affil-track { animation: none !important; }
+  body { background: #fff; color: #000; }
+}
 .socials a {
   color: var(--muted);
   font-family: var(--font-mono);
@@ -847,6 +880,7 @@ html[data-theme="dark"] #worldMap .land {
   .timeline-item { grid-template-columns: 1fr; gap: 6px; }
   .sec-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .mast { padding-top: 48px; }
+  .mast-stats .stats-inner { grid-template-columns: repeat(2, auto); gap: 16px 36px; }
 }
 
 /* ---------- reduced motion ---------- */

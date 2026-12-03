@@ -2,6 +2,11 @@
 /* ---- Interactive footprint map: pan, zoom, arcs, click popups ---- */
 (function () {
   var svg = document.getElementById('worldMap');
+  var hint = document.getElementById('mapHint');
+  if (hint && window.matchMedia && matchMedia('(pointer: coarse)').matches) {
+    hint.textContent = 'tap a marker \u00b7 pinch to zoom \u00b7 drag to pan';
+  }
+
   if (!svg) return;
   var wrap = document.getElementById('mapWrap');
   var pop = document.getElementById('mapPop');

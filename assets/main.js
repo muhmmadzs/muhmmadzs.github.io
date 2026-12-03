@@ -146,7 +146,8 @@
       if (reduceMotion) {
         typeEl.textContent = phrases[0];
       } else {
-        var pi = 0, ci = 0, deleting = false;
+        var pi = 0, ci = phrases[0].length, deleting = true;
+        typeEl.textContent = phrases[0];
         var tick = function () {
           var phrase = phrases[pi];
           if (!deleting) {
@@ -196,6 +197,28 @@
         });
         var upd = document.getElementById("scholarUpdated");
         if (upd && data.updated) upd.textContent = "Stats from Google Scholar, updated " + data.updated;
+        var top = document.getElementById("pubTop");
+        if (top && Array.isArray(data.top) && data.top.length) {
+          var doiFor = {}, yearFor = {};
+          top.querySelectorAll(".pub-top-item").forEach(function (a) {
+            var k = a.querySelector(".t").textContent.trim().slice(0, 40).toLowerCase();
+            doiFor[k] = a.getAttribute("href");
+            yearFor[k] = (a.querySelector(".y").textContent.match(/\d{4}/) || [""])[0];
+          });
+          top.innerHTML = "";
+          data.top.slice(0, 3).forEach(function (t) {
+            var a = document.createElement("a");
+            a.className = "pub-top-item";
+            var key = String(t.title).slice(0, 40).toLowerCase();
+            a.href = doiFor[key] || t.url;
+            a.target = "_blank"; a.rel = "noopener";
+            var n = document.createElement("span"); n.className = "n"; n.textContent = t.citations;
+            var tt = document.createElement("span"); tt.className = "t"; tt.textContent = t.title;
+            var y = document.createElement("span"); y.className = "y"; y.textContent = (yearFor[key] || t.year) + " \u00b7 citations";
+            a.appendChild(n); a.appendChild(tt); a.appendChild(y);
+            top.appendChild(a);
+          });
+        }
       })
       .catch(function () { /* keep hardcoded fallbacks */ });
   }
@@ -251,6 +274,10 @@
       });
     }, { threshold: 0.12 });
     revealables.forEach(function (el) { rObs.observe(el); });
+    /* safety net: reveal everything if the observer has not fired (print, odd viewports) */
+    setTimeout(function () {
+      revealables.forEach(function (el) { if (!el.classList.contains("reveal")) el.classList.add("reveal"); });
+    }, 3000);
   }
 
   /* ---------- contact form: mailto builder ---------- */
