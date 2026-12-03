@@ -4,7 +4,7 @@ Live at **https://muhmmadzs.github.io/** (moved here from `muhmmadzs.github.io/Z
 repo now only holds a redirect).
 
 Static GitHub Pages portfolio for Muhammad Zohaib Sarwar, PhD — Senior AI/ML
-Scientist focused on signal processing, acoustic analytics, predictive
+Scientist focused on signal processing, vibration diagnostics, predictive
 maintenance, and uncertainty-aware industrial AI.
 
 Hand-coded HTML/CSS/vanilla JS — no framework, no build step. Design inspired
