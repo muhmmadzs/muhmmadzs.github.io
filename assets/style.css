@@ -538,7 +538,28 @@ section.block { padding-top: 56px; padding-bottom: 56px; }
 }
 .timeline-item h3 { font-size: 17.5px; margin-bottom: 4px; }
 .timeline-item .meta { color: var(--teal); font-size: 14px; font-weight: 500; margin-bottom: 8px; }
-.timeline-item p:last-child { color: var(--muted); font-size: 14.5px; margin: 0; }
+.timeline-item p:last-child, .timeline-item p.desc { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+/* secondments nested under a timeline entry */
+.tl-sub {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tl-sub-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--faint);
+  margin: 0 0 2px;
+}
+.tl-sub-item { display: flex; gap: 12px; align-items: flex-start; }
+.tl-sub-item .org-logo { padding: 4px 8px; }
+.tl-sub-item p { color: var(--muted); font-size: 14px; margin: 0; }
 
 /* timeline / card org logos */
 .tl-head {
