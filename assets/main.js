@@ -280,17 +280,26 @@
     }, 3000);
   }
 
-  /* ---------- contact form: mailto builder ---------- */
-  var form = document.getElementById("mailForm");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = (form.querySelector("#mfName") || {}).value || "";
-      var subject = (form.querySelector("#mfSubject") || {}).value || "Portfolio contact";
-      var message = (form.querySelector("#mfMessage") || {}).value || "";
-      var body = message + (name ? "\n\n— " + name : "");
-      window.location.href = "mailto:zoh.sarwar@gmail.com?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  /* ---------- contact: copy email address ---------- */
+  var copyBtn = document.getElementById("copyEmail");
+  if (copyBtn) {
+    var note = document.getElementById("copyNote");
+    var addr = copyBtn.getAttribute("data-email") || "";
+    var done = function (ok) {
+      copyBtn.textContent = ok ? "Copied" : "Select and copy";
+      if (note) note.textContent = ok ? "Address copied to your clipboard." : "Clipboard blocked. The address above is selectable.";
+      setTimeout(function () { copyBtn.textContent = "Copy address"; }, 2200);
+    };
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var r = document.createRange(), el = document.getElementById("emailAddr");
+        if (el) { r.selectNodeContents(el); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        done(ok);
+      }
     });
   }
 })();

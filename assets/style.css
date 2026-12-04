@@ -780,6 +780,21 @@ footer.site-footer { border-top: 1px solid var(--line); margin-top: 64px; }
 .socials { display: flex; flex-wrap: wrap; gap: 4px; }
 .foot-inner .updated { color: var(--faint); }
 
+.email-lede { color: var(--muted); font-size: 14.5px; margin: 0 0 14px; }
+.email-addr {
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 2.6vw, 20px);
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--teal-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 /* ---------- print ---------- */
 @media print {
   .will-reveal { opacity: 1 !important; transform: none !important; }
