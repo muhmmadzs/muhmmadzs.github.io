@@ -52,7 +52,7 @@
 
   /* ---------- dot-grid canvas ---------- */
   var canvas = document.getElementById("dotgrid");
-  var dotPalette = { line: "#DEE5EF", teal: "#2563EB" };
+  var dotPalette = { line: "#E2E0D9", teal: "#1F3B63" };
 
   function refreshDotPalette() {
     var cs = getComputedStyle(document.documentElement);
